@@ -27,7 +27,7 @@ canvas{display:block}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-const LOBBY='sandboxwar-global-lobby-v1'; // change this string to run your own private lobby
+const LOBBY='sandboxwar-global-lobby-v3'; // change this string to run your own private lobby
 const MAP=1e7, $=id=>document.getElementById(id), clamp=(a,l,h)=>a<l?l:a>h?h:a;
 const GT=(d,r)=>({spd:170,dmg:d,rate:r,grav:14,life:5,splash:d>50?11:9,r:.6,col:0xffcc55}),GM=(d,r)=>({spd:320,dmg:d,rate:r,grav:0,life:2,splash:0,r:.25,col:0xffff88}),GR=(d,r,sp)=>({spd:170,dmg:d,rate:r,grav:4,life:4,splash:sp,r:.45,col:0xff7733});
 const V=[
@@ -392,7 +392,7 @@ function hud(dt){const W=V[me.v].w;$('wp').innerHTML=W.map((w,i)=>'<div style="o
  $('st').textContent=`${V[me.v].n} · ${Math.round(Math.abs(me.spd)*3.6)} km/h · alt ${Math.round(me.y-H(me.x,me.z))} m${kd(me.v)==1?` · THR ${Math.round(me.thr*100)}% · GEAR ${me.gnd?'ON GROUND':me.gear?'DOWN':'UP'} [P]`:''}`;
  sbT-=dt;if(sbT>0)return;sbT=.5;const a=[{n:me.name,k:me.k,d:me.d,me:1}];for(const id in net)if(id!==me.id&&!net[id].ai)a.push(net[id]);a.sort((x,y)=>y.k-x.k);
  $('sb').innerHTML='<b>'+a.length+' players online</b><br>'+a.slice(0,8).map(p=>`<span style="color:${p.me?'#8f8':'#fff'}">${p.n} ${p.k}/${p.d}</span>`).join('<br>');
- $('info').textContent=isHost?'LOBBY HOST':'LOBBY CLIENT'}
+ $('info').textContent=(isHost?'LOBBY HOST':hostConn&&hostConn.open?'LOBBY CLIENT':'NOT CONNECTED – no host yet')+' · '+Object.values(net).filter(p=>p.ai).length+' AI nearby'}
 let last=now();
 function loop(){requestAnimationFrame(loop);try{loopB()}catch(e){if(!window.__le){window.__le=1;console.error('loop: '+e.stack)}}}
 function loopB(){const t=now(),dt=Math.min((t-last)/1000,.05);last=t;
